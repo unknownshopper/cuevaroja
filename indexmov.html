@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Cueva Roja — Mobile</title>
+  <link rel="stylesheet" href="style.css" />
+  <script>
+    (function () {
+      try {
+        var params = new URLSearchParams(location.search);
+        if (params.get('desktop') === '1') localStorage.setItem('cr_prefer_desktop', '1');
+        if (params.get('mobile') === '1') localStorage.removeItem('cr_prefer_desktop');
+      } catch (e) {
+        /* no-op */
+      }
+    })();
+  </script>
+
+  <style>
+    /* Mobile-first overrides (kept local to indexmov.html) */
+
+    :root {
+      --content-w: 100%;
+    }
+
+    body {
+      padding: 16px;
+    }
+
+    .layout {
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .toc {
+      position: relative;
+      top: auto;
+    }
+
+    .toc__card {
+      padding: 12px;
+    }
+
+    .toc__list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .toc__list a {
+      padding: 10px 10px;
+      text-align: center;
+      font-weight: 650;
+      background: rgba(255, 255, 255, 0.70);
+    }
+
+    .hero {
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .hero__toprow {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand__mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      border: 1px solid rgba(10, 10, 18, 0.10);
+      background: rgba(255, 255, 255, 0.78);
+      padding: 4px;
+      object-fit: contain;
+    }
+
+    .brand__name {
+      font-weight: 850;
+      letter-spacing: -0.02em;
+      color: rgba(10, 10, 18, 0.86);
+      font-size: 13px;
+      line-height: 1.1;
+    }
+
+    .brand__sub {
+      font-size: 11.5px;
+      color: rgba(10, 10, 18, 0.56);
+      margin-top: 2px;
+    }
+
+    h1 {
+      font-size: 34px;
+      margin-top: 8px;
+      margin-bottom: 10px;
+    }
+
+    .lead {
+      font-size: 14.5px;
+      margin-bottom: 10px;
+    }
+
+    .hero__chips {
+      gap: 8px;
+    }
+
+    .chip {
+      padding: 8px 10px;
+    }
+
+    .module-grid {
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .module-tile {
+      padding: 14px;
+      transform: translateZ(0);
+    }
+
+    .module-tile:active {
+      transform: scale(0.99);
+    }
+
+    .content {
+      max-width: 100%;
+    }
+
+    .card {
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .grid2 {
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    table {
+      min-width: 560px;
+    }
+
+    /* Cool, but light: page fade + slide */
+    @keyframes pageIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero,
+    .toc__card,
+    .card {
+      animation: pageIn 420ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    }
+
+    .toc__card {
+      animation-delay: 70ms;
+    }
+
+    .card {
+      animation-delay: 110ms;
+    }
+
+    /* Module details animation */
+    .module summary {
+      position: relative;
+      padding-right: 44px;
+    }
+
+    .module summary::after {
+      content: "";
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      width: 18px;
+      height: 18px;
+      transform: translateY(-50%) rotate(0deg);
+      border-radius: 9px;
+      border: 1px solid rgba(10, 10, 18, 0.10);
+      background:
+        radial-gradient(10px 10px at 40% 40%, rgba(8, 145, 178, 0.18), transparent 60%),
+        rgba(255, 255, 255, 0.82);
+      box-shadow: 0 10px 22px rgba(16, 24, 40, 0.10);
+    }
+
+    .module[open] summary::after {
+      transform: translateY(-50%) rotate(10deg);
+    }
+
+    /* Footer */
+    .footer.card {
+      margin-bottom: 0;
+    }
+
+    .powered img {
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero,
+      .toc__card,
+      .card {
+        animation: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero" id="top">
+    <div class="hero__toprow">
+      <div class="brand" aria-label="Marca">
+        <img class="brand__mark" src="tus.png" alt="Powered by The Unknown Shopper" loading="lazy" />
+        <div>
+          <div class="brand__name">Cueva Roja</div>
+          <div class="brand__sub">Entre Compas • Parrilla • Martes</div>
+        </div>
+      </div>
+      <div class="hero__badge">Mobile</div>
+    </div>
+
+    <h1>Cueva Roja</h1>
+    <p class="lead">Versión móvil: lo esencial para ejecutar. Meta: retorno por contenido (alcance, seguidores y dinero).</p>
+
+    <div class="hero__chips" aria-label="Enfoque">
+      <span class="chip">TOFU</span>
+      <span class="chip">MOFU</span>
+      <span class="chip">BOFU</span>
+      <span class="chip">Pauta</span>
+      <a class="chip chip--link" href="index.html?desktop=1">Versión desktop</a>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="toc" aria-label="Atajos">
+      <div class="toc__card">
+        <div class="toc__title">Atajos</div>
+        <ol class="toc__list">
+          <li><a href="#retorno">Embudo</a></li>
+          <li><a href="#martes">Martes</a></li>
+          <li><a href="#edicion">Edición</a></li>
+          <li><a href="#pauta">Pauta</a></li>
+          <li><a href="#dinero">Dinero</a></li>
+          <li><a href="#kpis">KPIs</a></li>
+        </ol>
+        <a class="toc__back" href="#top">Arriba</a>
+      </div>
+    </aside>
+
+    <section class="content">
+
+      <section class="card" id="quick">
+        <h2>Acción rápida</h2>
+        <div class="module-grid">
+          <a class="module-tile" href="#martes">
+            <div class="module-tile__kicker">Hoy</div>
+            <div class="module-tile__title">Checklist martes</div>
+            <div class="module-tile__desc">Audio, luz, encuadre y menciones.</div>
+          </a>
+          <a class="module-tile" href="#edicion">
+            <div class="module-tile__kicker">Post</div>
+            <div class="module-tile__title">Plantillas de edición</div>
+            <div class="module-tile__desc">20s + 1–2 min (estructura por segundos).</div>
+          </a>
+          <a class="module-tile" href="#pauta">
+            <div class="module-tile__kicker">Ads</div>
+            <div class="module-tile__title">Pauta con regla</div>
+            <div class="module-tile__desc">Solo ganadores orgánicos + retarget.</div>
+          </a>
+        </div>
+      </section>
+
+      <section class="card" id="retorno">
+        <details class="module" open>
+          <summary>
+            <span class="module__title">Embudo y retorno</span>
+            <span class="module__meta">Cada pieza tiene objetivo: A/B/C</span>
+          </summary>
+
+          <div class="mini">
+            <h3>Regla</h3>
+            <ul class="bullets">
+              <li><strong>A (Atención):</strong> vistas, retención, shares.</li>
+              <li><strong>B (Comunidad):</strong> follows, comentarios.</li>
+              <li><strong>C (Dinero):</strong> patrocinios, afiliados, ventas.</li>
+            </ul>
+          </div>
+        </details>
+      </section>
+
+      <section class="card" id="martes">
+        <details class="module" open>
+          <summary>
+            <span class="module__title">Martes (operación)</span>
+            <span class="module__meta">Audio manda + menciones</span>
+          </summary>
+
+          <div class="mini">
+            <h3>Checklist 10 min</h3>
+            <ul class="bullets">
+              <li>Audio: prueba 10s + audífonos.</li>
+              <li>Luz: caras claras, fondo suave.</li>
+              <li>Encuadre: caras + parrilla visible.</li>
+              <li>Menciones: “Cueva Roja” (3 veces) + patrocinador (temprana y cierre).</li>
+            </ul>
+          </div>
+
+          <div class="mini">
+            <h3>Frase base (apertura)</h3>
+            <p class="lead">“Somos Maniño y Yeye, esto es <strong>Cueva Roja</strong>, <strong>Entre Compas</strong>. Hoy vamos a…”</p>
+          </div>
+        </details>
+      </section>
+
+      <section class="card" id="edicion">
+        <details class="module">
+          <summary>
+            <span class="module__title">Edición (plantillas)</span>
+            <span class="module__meta">20s y 1–2 min</span>
+          </summary>
+
+          <div class="grid2">
+            <div class="mini">
+              <h3>20s (TOFU)</h3>
+              <ul class="bullets">
+                <li>0–2s: gancho.</li>
+                <li>2–12s: acción.</li>
+                <li>12–18s: resultado.</li>
+                <li>18–20s: “Síguenos, somos Cueva Roja”.</li>
+              </ul>
+            </div>
+            <div class="mini">
+              <h3>1–2 min (MOFU)</h3>
+              <ul class="bullets">
+                <li>0–5s: gancho.</li>
+                <li>5–45s: contexto.</li>
+                <li>45–90s: ejecución.</li>
+                <li>90–120s: payoff + CTA.</li>
+              </ul>
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <section class="card" id="pauta">
+        <details class="module">
+          <summary>
+            <span class="module__title">Pauta (regla de oro)</span>
+            <span class="module__meta">Pautar solo ganadores</span>
+          </summary>
+
+          <div class="mini">
+            <h3>Cuándo se pauta</h3>
+            <ul class="bullets">
+              <li>Si ya funcionó orgánico (retención + comentarios).</li>
+              <li>Si ya generó seguidores sin pagar.</li>
+              <li>Se rota creativo (2–3 versiones) para evitar fatiga.</li>
+            </ul>
+          </div>
+        </details>
+      </section>
+
+      <section class="card" id="dinero">
+        <details class="module">
+          <summary>
+            <span class="module__title">Dinero (monetización)</span>
+            <span class="module__meta">Patrocinio, afiliados, producto</span>
+          </summary>
+
+          <div class="mini">
+            <h3>Paquetes rápidos</h3>
+            <ul class="bullets">
+              <li>Patro 1: 2 menciones + 2 stories + 1 reel (uso real).</li>
+              <li>Patro 2: cápsula dedicada + clip 1–2 min + 2 menciones.</li>
+              <li>Patro 3: episodio presentado por + highlight.</li>
+            </ul>
+          </div>
+        </details>
+      </section>
+
+      <section class="card" id="kpis">
+        <details class="module">
+          <summary>
+            <span class="module__title">KPIs</span>
+            <span class="module__meta">30 min de revisión semanal</span>
+          </summary>
+
+          <div class="mini">
+            <h3>Tablero mínimo</h3>
+            <ul class="bullets">
+              <li>Top 5 cápsulas: retención + seguidores generados.</li>
+              <li>Top 3 temas: comentarios.</li>
+              <li>1 decisión: duplicar, matar, pautar o vender integración.</li>
+            </ul>
+          </div>
+        </details>
+      </section>
+
+      <footer class="footer card">
+        <p><strong>Cueva Roja</strong> — index móvil (ejecución rápida).</p>
+        <div class="powered">
+          <img src="tus.png" alt="Powered by The Unknown Shopper" loading="lazy" />
+          <span>Powered by The Unknown Shopper</span>
+        </div>
+      </footer>
+
+    </section>
+  </main>
+
+</body>
+</html>

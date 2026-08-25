@@ -5,19 +5,38 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cueva Roja</title>
     <link rel="stylesheet" href="style.css">
+    <script>
+      (function () {
+        try {
+          var params = new URLSearchParams(location.search);
+          if (params.get('desktop') === '1') localStorage.setItem('cr_prefer_desktop', '1');
+          if (params.get('mobile') === '1') localStorage.removeItem('cr_prefer_desktop');
+
+          var preferDesktop = localStorage.getItem('cr_prefer_desktop') === '1';
+          var isSmall = Math.min(window.innerWidth || 9999, window.screen?.width || 9999) <= 860;
+
+          if (!preferDesktop && isSmall && params.get('desktop') !== '1') {
+            location.replace('indexmov.html?mobile=1');
+          }
+        } catch (e) {
+          /* no-op */
+        }
+      })();
+    </script>
 </head>
 <body>
 
     <header class="hero" id="top">
-        <div class="hero__badge">Propuesta de redes</div>
+        <div class="hero__badge">Propuesta de redes (orientada a retorno)</div>
         <h1>Cueva Roja</h1>
-        <p class="lead">Propuesta de estructuración de redes para transmisiones: <strong>Entre Compas</strong> (parrilladas con Maniño y Yeye). Objetivo: subir calidad percibida, profesionalizar publicación y convertir cada martes en crecimiento semanal.</p>
+        <p class="lead">Documento modular para <strong>Entre Compas</strong> (parrilladas con Maniño y Yeye). Premisa: la actividad en redes debe generar <strong>retornos</strong> (alcance, seguidores y dinero). Usa el índice por módulos para entrar a cada área sin leer un pergamino interminable.</p>
 
         <div class="hero__chips">
-            <span class="chip">Martes: grabación</span>
-            <span class="chip">Shorts: 20s</span>
-            <span class="chip">Clips: 1–2 min</span>
-            <span class="chip">Episodio + highlights</span>
+            <span class="chip">TOFU: Alcance</span>
+            <span class="chip">MOFU: Seguidores</span>
+            <span class="chip">BOFU: Dinero</span>
+            <span class="chip">Martes: inventario</span>
+            <a class="chip chip--link" href="indexmov.html?mobile=1">Versión móvil</a>
         </div>
     </header>
 
@@ -25,19 +44,19 @@
 
         <aside class="toc" aria-label="Índice">
             <div class="toc__card">
-                <div class="toc__title">Índice</div>
+                <div class="toc__title">Módulos</div>
                 <ol class="toc__list">
-                    <li><a href="#resumen">Resumen ejecutivo</a></li>
-                    <li><a href="#objetivos">Objetivos y enfoque</a></li>
-                    <li><a href="#identidad">Identidad, formato y marca</a></li>
-                    <li><a href="#operacion">Operación por episodio (martes)</a></li>
-                    <li><a href="#edicion">Plan de edición (20s y 1–2 min)</a></li>
-                    <li><a href="#publicacion">Plan de publicación (semanal)</a></li>
-                    <li><a href="#calendarizacion">Calendarización del proyecto (8 semanas)</a></li>
-                    <li><a href="#estrategias">Estrategias por red (FB/IG/TK/YT)</a></li>
-                    <li><a href="#pauta">Plan de anuncios y pauta</a></li>
-                    <li><a href="#kpis">KPIs y seguimiento</a></li>
-                    <li><a href="#checklists">Checklists operativos</a></li>
+                    <li><a href="#resumen">1) Resumen ejecutivo</a></li>
+                    <li><a href="#retorno">2) Retornos y embudo</a></li>
+                    <li><a href="#operacion">3) Operación del martes</a></li>
+                    <li><a href="#edicion">4) Edición (20s / 1–2 min)</a></li>
+                    <li><a href="#publicacion">5) Publicación semanal</a></li>
+                    <li><a href="#calendarizacion">6) Calendarización (8 semanas)</a></li>
+                    <li><a href="#estrategias">7) Estrategias por red</a></li>
+                    <li><a href="#pauta">8) Anuncios y pauta</a></li>
+                    <li><a href="#monetizacion">9) Monetización</a></li>
+                    <li><a href="#kpis">10) KPIs y seguimiento</a></li>
+                    <li><a href="#checklists">11) Checklists</a></li>
                 </ol>
                 <a class="toc__back" href="#top">Volver arriba</a>
             </div>
@@ -45,522 +64,729 @@
 
         <section class="content">
 
+            <section class="card" id="modulos">
+                <h2>Acceso rápido por áreas</h2>
+                <p>Usa estas tarjetas para entrar al módulo que necesitas hoy. Cada módulo se puede abrir/cerrar.</p>
+                <div class="module-grid">
+                    <a class="module-tile" href="#retorno">
+                        <div class="module-tile__kicker">Estrategia</div>
+                        <div class="module-tile__title">Retornos y embudo</div>
+                        <div class="module-tile__desc">TOFU/MOFU/BOFU + reglas para decidir qué se publica y qué se pauta.</div>
+                    </a>
+                    <a class="module-tile" href="#operacion">
+                        <div class="module-tile__kicker">Producción</div>
+                        <div class="module-tile__title">Operación del martes</div>
+                        <div class="module-tile__desc">Audio/video/luz + guión y menciones obligatorias.</div>
+                    </a>
+                    <a class="module-tile" href="#edicion">
+                        <div class="module-tile__kicker">Post</div>
+                        <div class="module-tile__title">Edición</div>
+                        <div class="module-tile__desc">Cápsulas 20s y clips 1–2 min con estructura por segundos.</div>
+                    </a>
+                    <a class="module-tile" href="#pauta">
+                        <div class="module-tile__kicker">Paid</div>
+                        <div class="module-tile__title">Anuncios y pauta</div>
+                        <div class="module-tile__desc">Pautar solo ganadores + rotación y retarget.</div>
+                    </a>
+                    <a class="module-tile" href="#monetizacion">
+                        <div class="module-tile__kicker">Dinero</div>
+                        <div class="module-tile__title">Monetización</div>
+                        <div class="module-tile__desc">Paquetes de patrocinio, afiliados y producto propio.</div>
+                    </a>
+                    <a class="module-tile" href="#kpis">
+                        <div class="module-tile__kicker">Control</div>
+                        <div class="module-tile__title">KPIs</div>
+                        <div class="module-tile__desc">Tablero semanal + reglas de optimización.</div>
+                    </a>
+                </div>
+            </section>
+
             <section class="card" id="resumen">
-                <h2>Resumen ejecutivo</h2>
-                <p>El sistema propuesto convierte cada transmisión del martes en un paquete de contenido que vive toda la semana. Se prioriza audio/encuadre/iluminación para elevar calidad percibida y se estandarizan menciones de <strong>Cueva Roja</strong> y patrocinadores para monetización y recordación.</p>
-                <div class="grid2">
-                    <div class="mini">
-                        <h3>Entregables por episodio</h3>
-                        <ul class="bullets">
-                            <li>10–15 cápsulas de 20s (9:16).</li>
-                            <li>5–8 clips de 1–2 min.</li>
-                            <li>2–4 highlights de 6–12 min (YouTube).</li>
-                            <li>1 master completo (archivo base).</li>
-                        </ul>
+                <details class="module" open>
+                    <summary>
+                        <span class="module__title">1) Resumen ejecutivo</span>
+                        <span class="module__meta">Qué se entrega por episodio y por qué funciona</span>
+                    </summary>
+
+                    <p>Este sistema convierte cada transmisión del martes en contenido que vive toda la semana. Se prioriza audio/encuadre/iluminación para elevar calidad percibida y se estandarizan menciones de <strong>Cueva Roja</strong> y patrocinadores para monetización y recordación.</p>
+
+                    <div class="grid2">
+                        <div class="mini">
+                            <h3>Entregables por episodio</h3>
+                            <ul class="bullets">
+                                <li>10–15 cápsulas de 20s (9:16).</li>
+                                <li>5–8 clips de 1–2 min.</li>
+                                <li>2–4 highlights de 6–12 min (YouTube).</li>
+                                <li>1 master completo (archivo base).</li>
+                            </ul>
+                        </div>
+                        <div class="mini">
+                            <h3>Impacto esperado</h3>
+                            <ul class="bullets">
+                                <li>Más alcance semanal por volumen y constancia.</li>
+                                <li>Más seguidores por ganchos + CTAs + series.</li>
+                                <li>Más valor para patrocinadores (menciones + piezas dedicadas).</li>
+                            </ul>
+                        </div>
                     </div>
-                    <div class="mini">
-                        <h3>Impacto esperado</h3>
-                        <ul class="bullets">
-                            <li>Más alcance semanal por volumen y constancia.</li>
-                            <li>Más seguidores por ganchos + CTAs + series.</li>
-                            <li>Más valor para patrocinadores (menciones + piezas dedicadas).</li>
-                        </ul>
+
+                    <div class="module__footer">
+                        <a href="#modulos">Volver a módulos</a>
                     </div>
-                </div>
+                </details>
             </section>
 
-            <section class="card" id="objetivos">
-                <h2>Objetivos y enfoque</h2>
-                <div class="grid2">
-                    <div class="mini">
-                        <h3>Objetivos</h3>
-                        <ul class="bullets">
-                            <li>Subir calidad de video/audio sin fricción.</li>
-                            <li>Publicar sistemáticamente (sin depender del “tiempo libre”).</li>
-                            <li>Crecer seguidores con formatos que invitan a comentar.</li>
-                            <li>Crear inventario para patrocinio (menciones + cápsulas).</li>
-                        </ul>
-                    </div>
-                    <div class="mini">
-                        <h3>Principios</h3>
-                        <ul class="bullets">
-                            <li><strong>Audio manda</strong>: si el audio es pro, el video se percibe pro.</li>
-                            <li><strong>Una idea por pieza</strong>: cada clip tiene un punto central.</li>
-                            <li><strong>Series</strong>: lo repetible crece más rápido que lo “único”.</li>
-                            <li><strong>Recorte planificado</strong>: el martes se graba pensando en cápsulas.</li>
-                        </ul>
-                    </div>
-                </div>
-            </section>
+            <section class="card" id="retorno">
+                <details class="module" open>
+                    <summary>
+                        <span class="module__title">2) Retornos y embudo (TOFU/MOFU/BOFU)</span>
+                        <span class="module__meta">La regla: cada pieza debe pertenecer a un objetivo</span>
+                    </summary>
 
-            <section class="card" id="identidad">
-                <h2>Identidad, formato y marca</h2>
-                <div class="grid2">
-                    <div class="mini">
-                        <h3>Nombre consistente</h3>
-                        <ul class="bullets">
-                            <li>Cuenta/redes: <strong>Cueva Roja</strong></li>
-                            <li>Serie: <strong>Entre Compas</strong></li>
-                            <li>Hosts: Maniño / Yeye</li>
-                        </ul>
+                    <div class="grid2">
+                        <div class="mini">
+                            <h3>Definición de retorno (3 niveles)</h3>
+                            <ul class="bullets">
+                                <li><strong>Nivel A (Atención):</strong> likes/alcance. Métrica: vistas, retención primeros 3s, shares.</li>
+                                <li><strong>Nivel B (Comunidad):</strong> seguidores. Métrica: seguidores por 10,000 vistas, comentarios por 1,000.</li>
+                                <li><strong>Nivel C (Dinero):</strong> monetización. Métrica: menciones vendidas, leads, ventas/afiliados, ingresos.</li>
+                            </ul>
+                        </div>
+                        <div class="mini">
+                            <h3>Regla operativa</h3>
+                            <ul class="bullets">
+                                <li>Si una pieza no tiene objetivo (A/B/C), se considera “relleno” y se elimina.</li>
+                                <li>Se publica más de lo que ya probó retorno (replicar ganadores).</li>
+                                <li>La pauta solo amplifica ganadores; no rescata contenido flojo.</li>
+                            </ul>
+                        </div>
                     </div>
+
                     <div class="mini">
-                        <h3>Elementos fijos</h3>
-                        <ul class="bullets">
-                            <li>Subtítulos quemados en cápsulas.</li>
-                            <li>CTA final claro: “Síguenos, somos Cueva Roja”.</li>
-                            <li>Miniaturas con 3–5 palabras y comida en primer plano (YouTube).</li>
-                        </ul>
+                        <h3>Embudo de contenido (qué produce qué)</h3>
+                        <div class="table-wrap" role="region" aria-label="Embudo">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Etapa</th>
+                                        <th>Formato</th>
+                                        <th>Objetivo</th>
+                                        <th>Señal de éxito</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>TOFU</td>
+                                        <td>Cápsulas 20s</td>
+                                        <td>Alcance</td>
+                                        <td>Retención fuerte + shares</td>
+                                    </tr>
+                                    <tr>
+                                        <td>MOFU</td>
+                                        <td>Clips 1–2 min</td>
+                                        <td>Seguidores</td>
+                                        <td>Comentarios + follows</td>
+                                    </tr>
+                                    <tr>
+                                        <td>BOFU</td>
+                                        <td>Highlights + integraciones</td>
+                                        <td>Dinero</td>
+                                        <td>Leads, ventas, patrocinios</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
                     </div>
-                </div>
+
+                    <div class="module__footer">
+                        <a href="#modulos">Volver a módulos</a>
+                    </div>
+                </details>
             </section>
 
             <section class="card" id="operacion">
-                <h2>Operación por episodio (martes)</h2>
-                <p>Esta sección estandariza el martes: preparación, grabación, menciones, y momentos “clippeables”.</p>
+                <details class="module">
+                    <summary>
+                        <span class="module__title">3) Operación del martes (producción + guión)</span>
+                        <span class="module__meta">Estándar de calidad + menciones obligatorias</span>
+                    </summary>
 
-                <ul class="sections">
-                    <li>
-                        <h3>Plan de grabación (cada martes)</h3>
-                        <ul>
-                            <li>
-                                <h4>Audio (prioridad #1)</h4>
-                                <ul>
-                                    <li>Micrófonos: 1 por host (Maniño / Yeye) o 2 micrófonos en mesa si es fijo.</li>
-                                    <li>Prueba de audio: grabar 10s y escuchar con audífonos antes de iniciar.</li>
-                                    <li>Evitar ruido: viento + parrilla + música alta; colocar micrófonos del lado contrario al carbón.</li>
-                                </ul>
-                            </li>
-                            <li>
-                                <h4>Video (calidad percibida)</h4>
-                                <ul>
-                                    <li>2 ángulos ideal: (1) plano fijo wide con los compas + parrilla; (2) plano medio/cercano para reacciones y detalle.</li>
-                                    <li>Resolución/frames sugerido: 1080p (30fps). Si hay mucha acción, 60fps solo si el equipo lo aguanta.</li>
-                                    <li>Encuadre: caras mandan; parrilla visible sin tapar rostros por humo.</li>
-                                </ul>
-                            </li>
-                            <li>
-                                <h4>Iluminación (que se vea “pro”)</h4>
-                                <ul>
-                                    <li>1 luz principal hacia rostros; fondo un poco más oscuro para profundidad.</li>
-                                    <li>Evitar contraluz fuerte (focos atrás / sol directo) que “queme” el video.</li>
-                                </ul>
-                            </li>
-                            <li>
-                                <h4>Grabación / transmisión</h4>
-                                <ul>
-                                    <li>Antes de iniciar: batería al 100%, espacio libre, modo avión + WiFi/datos estables (según plataforma).</li>
-                                    <li>Plano fijo siempre grabando como “seguro” (por si falla un ángulo).</li>
-                                    <li>Guardar la transmisión completa para recortes (highlights + cápsulas).</li>
-                                </ul>
-                            </li>
-                        </ul>
-                    </li>
+                    <p>Esta sección estandariza el martes: preparación, grabación, menciones, y momentos “clippeables”.</p>
 
-                    <li>
-                        <h3>Guión (estructura del episodio + menciones obligatorias)</h3>
-                        <ul>
-                            <li>
-                                <h4>Objetivo del episodio</h4>
-                                <ul>
-                                    <li>1 tema principal (ej. corte, salsa, técnica, reto) + 1 mini-sección fija (ej. “Tip del martes”).</li>
-                                    <li>3 momentos “clippeables” planeados (para cápsulas) antes de prender cámara.</li>
-                                </ul>
-                            </li>
-                            <li>
-                                <h4>Apertura (0:00–1:00)</h4>
-                                <ul>
-                                    <li>Presentación: “Somos Maniño y Yeye, esto es Cueva Roja, Entre Compas”.</li>
-                                    <li>Hook: “Hoy vamos a…” (promesa clara: sabor, reto, técnica).</li>
-                                    <li>Mención #1 (Cueva Roja): repetir el nombre completo 1 vez en el primer minuto.</li>
-                                </ul>
-                            </li>
-                            <li>
-                                <h4>Primer bloque (1:00–10:00)</h4>
-                                <ul>
-                                    <li>Acción rápida: prender parrilla / preparar salsa / marinado (cosas visuales).</li>
-                                    <li>Momento cápsula planeado #1: tip corto + resultado.</li>
-                                    <li>Mención #2 (patrocinador): integrada (sin cortar el ritmo). Ejemplo: “Gracias a [Patrocinador] por…”</li>
-                                </ul>
-                            </li>
-                            <li>
-                                <h4>Bloque medio (10:00–30:00)</h4>
-                                <ul>
-                                    <li>Conversación “de compas” (Tabasco vs Monterrey) con 1 debate que genere comentarios.</li>
-                                    <li>Momento cápsula planeado #2: polémica / ranking / comparación.</li>
-                                    <li>Mención #3 (Cueva Roja): a la mitad, natural: “Si vienes llegando, estás en Cueva Roja…”</li>
-                                </ul>
-                            </li>
-                            <li>
-                                <h4>Cierre (últimos 2–3 min)</h4>
-                                <ul>
-                                    <li>Resumen + “lo mejor del episodio” (1 frase).</li>
-                                    <li>Call to Action: “Síguenos en (TikTok/IG/FB/YT) como Cueva Roja”.</li>
-                                    <li>Mención final patrocinador (si aplica): agradecimiento + recordatorio breve.</li>
-                                </ul>
-                            </li>
-                            <li>
-                                <h4>Lista de menciones específicas (checklist)</h4>
-                                <ul>
-                                    <li>Decir “Cueva Roja” mínimo 3 veces (apertura, mitad, cierre).</li>
-                                    <li>Decir “Entre Compas” mínimo 1 vez (apertura o cierre).</li>
-                                    <li>Patrocinadores: 1 mención temprana + 1 mención final (o según acuerdo).</li>
-                                    <li>Evitar: lectura robótica. Integrar con acción (“mientras se sella la carne…”).</li>
-                                </ul>
-                            </li>
-                        </ul>
-                    </li>
-                </ul>
+                    <ul class="sections">
+                        <li>
+                            <h3>Plan de grabación (cada martes)</h3>
+                            <ul>
+                                <li>
+                                    <h4>Audio (prioridad #1)</h4>
+                                    <ul>
+                                        <li>Micrófonos: 1 por host (Maniño / Yeye) o 2 micrófonos en mesa si es fijo.</li>
+                                        <li>Prueba de audio: grabar 10s y escuchar con audífonos antes de iniciar.</li>
+                                        <li>Evitar ruido: viento + parrilla + música alta; colocar micrófonos del lado contrario al carbón.</li>
+                                    </ul>
+                                </li>
+                                <li>
+                                    <h4>Video (calidad percibida)</h4>
+                                    <ul>
+                                        <li>2 ángulos ideal: (1) plano fijo wide con los compas + parrilla; (2) plano medio/cercano para reacciones y detalle.</li>
+                                        <li>Resolución/frames sugerido: 1080p (30fps). Si hay mucha acción, 60fps solo si el equipo lo aguanta.</li>
+                                        <li>Encuadre: caras mandan; parrilla visible sin tapar rostros por humo.</li>
+                                    </ul>
+                                </li>
+                                <li>
+                                    <h4>Iluminación (que se vea “pro”)</h4>
+                                    <ul>
+                                        <li>1 luz principal hacia rostros; fondo un poco más oscuro para profundidad.</li>
+                                        <li>Evitar contraluz fuerte (focos atrás / sol directo) que “queme” el video.</li>
+                                    </ul>
+                                </li>
+                                <li>
+                                    <h4>Grabación / transmisión</h4>
+                                    <ul>
+                                        <li>Antes de iniciar: batería al 100%, espacio libre, modo avión + WiFi/datos estables (según plataforma).</li>
+                                        <li>Plano fijo siempre grabando como “seguro” (por si falla un ángulo).</li>
+                                        <li>Guardar la transmisión completa para recortes (highlights + cápsulas).</li>
+                                    </ul>
+                                </li>
+                            </ul>
+                        </li>
+
+                        <li>
+                            <h3>Guión (estructura del episodio + menciones obligatorias)</h3>
+                            <ul>
+                                <li>
+                                    <h4>Objetivo del episodio</h4>
+                                    <ul>
+                                        <li>1 tema principal (ej. corte, salsa, técnica, reto) + 1 mini-sección fija (ej. “Tip del martes”).</li>
+                                        <li>3 momentos “clippeables” planeados (para cápsulas) antes de prender cámara.</li>
+                                    </ul>
+                                </li>
+                                <li>
+                                    <h4>Apertura (0:00–1:00)</h4>
+                                    <ul>
+                                        <li>Presentación: “Somos Maniño y Yeye, esto es Cueva Roja, Entre Compas”.</li>
+                                        <li>Hook: “Hoy vamos a…” (promesa clara: sabor, reto, técnica).</li>
+                                        <li>Mención #1 (Cueva Roja): repetir el nombre completo 1 vez en el primer minuto.</li>
+                                    </ul>
+                                </li>
+                                <li>
+                                    <h4>Primer bloque (1:00–10:00)</h4>
+                                    <ul>
+                                        <li>Acción rápida: prender parrilla / preparar salsa / marinado (cosas visuales).</li>
+                                        <li>Momento cápsula planeado #1: tip corto + resultado.</li>
+                                        <li>Mención #2 (patrocinador): integrada (sin cortar el ritmo). Ejemplo: “Gracias a [Patrocinador] por…”</li>
+                                    </ul>
+                                </li>
+                                <li>
+                                    <h4>Bloque medio (10:00–30:00)</h4>
+                                    <ul>
+                                        <li>Conversación “de compas” (Tabasco vs Monterrey) con 1 debate que genere comentarios.</li>
+                                        <li>Momento cápsula planeado #2: polémica / ranking / comparación.</li>
+                                        <li>Mención #3 (Cueva Roja): a la mitad, natural: “Si vienes llegando, estás en Cueva Roja…”</li>
+                                    </ul>
+                                </li>
+                                <li>
+                                    <h4>Cierre (últimos 2–3 min)</h4>
+                                    <ul>
+                                        <li>Resumen + “lo mejor del episodio” (1 frase).</li>
+                                        <li>Call to Action: “Síguenos en (TikTok/IG/FB/YT) como Cueva Roja”.</li>
+                                        <li>Mención final patrocinador (si aplica): agradecimiento + recordatorio breve.</li>
+                                    </ul>
+                                </li>
+                                <li>
+                                    <h4>Lista de menciones específicas (checklist)</h4>
+                                    <ul>
+                                        <li>Decir “Cueva Roja” mínimo 3 veces (apertura, mitad, cierre).</li>
+                                        <li>Decir “Entre Compas” mínimo 1 vez (apertura o cierre).</li>
+                                        <li>Patrocinadores: 1 mención temprana + 1 mención final (o según acuerdo).</li>
+                                        <li>Evitar: lectura robótica. Integrar con acción (“mientras se sella la carne…”).</li>
+                                    </ul>
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+
+                    <div class="module__footer">
+                        <a href="#modulos">Volver a módulos</a>
+                    </div>
+                </details>
             </section>
 
             <section class="card" id="edicion">
-                <h2>Plan de edición (20s y 1–2 min)</h2>
-                <p>El objetivo es generar contenido con <strong>ritmo</strong>, <strong>subtítulos</strong> y <strong>gancho</strong>. La edición se divide por formatos, con reglas claras.</p>
+                <details class="module">
+                    <summary>
+                        <span class="module__title">4) Plan de edición (20s y 1–2 min)</span>
+                        <span class="module__meta">Estructuras por segundos + entregables</span>
+                    </summary>
 
-                <div class="grid2">
-                    <div class="mini">
-                        <h3>Flujo de trabajo (por episodio)</h3>
-                        <ul class="bullets">
-                            <li>1) Descargar/guardar master y nombrar: <code>AAAA-MM-DD_CuevaRoja_EpisodioXX</code>.</li>
-                            <li>2) Marcar momentos: tips, polémicas, reacciones, cortes de carne, frases.</li>
-                            <li>3) Exportar paquetes: cápsulas 20s, clips 1–2 min, highlights 6–12 min, episodio completo.</li>
-                        </ul>
-                    </div>
-                    <div class="mini">
-                        <h3>Branding obligatorio en edición</h3>
-                        <ul class="bullets">
-                            <li>Subtítulos consistentes.</li>
-                            <li>Texto corto: “Cueva Roja” (inicio o final).</li>
-                            <li>Evitar logos gigantes que tapen la comida.</li>
-                        </ul>
-                    </div>
-                </div>
+                    <p>El objetivo es generar contenido con <strong>ritmo</strong>, <strong>subtítulos</strong> y <strong>gancho</strong>. La edición se divide por formatos, con reglas claras.</p>
 
-                <div class="grid2">
-                    <div class="mini">
-                        <h3>Cápsulas de 20 segundos (Shorts/Reels/TikTok)</h3>
-                        <ul class="bullets">
-                            <li><strong>Objetivo:</strong> alcance + seguidores.</li>
-                            <li><strong>Estructura:</strong> 0–2s gancho / 2–12s acción / 12–18s resultado / 18–20s CTA.</li>
-                            <li><strong>Reglas:</strong> 9:16, subtítulos quemados, cortes rápidos, primer frame con movimiento.</li>
-                            <li><strong>Mención:</strong> CTA corto al final: “Síguenos, somos Cueva Roja”.</li>
-                        </ul>
+                    <div class="grid2">
+                        <div class="mini">
+                            <h3>Flujo de trabajo (por episodio)</h3>
+                            <ul class="bullets">
+                                <li>1) Descargar/guardar master y nombrar: <code>AAAA-MM-DD_CuevaRoja_EpisodioXX</code>.</li>
+                                <li>2) Marcar momentos: tips, polémicas, reacciones, cortes de carne, frases.</li>
+                                <li>3) Exportar paquetes: cápsulas 20s, clips 1–2 min, highlights 6–12 min, episodio completo.</li>
+                            </ul>
+                        </div>
+                        <div class="mini">
+                            <h3>Branding obligatorio en edición</h3>
+                            <ul class="bullets">
+                                <li>Subtítulos consistentes.</li>
+                                <li>Texto corto: “Cueva Roja” (inicio o final).</li>
+                                <li>Evitar logos gigantes que tapen la comida.</li>
+                            </ul>
+                        </div>
                     </div>
-                    <div class="mini">
-                        <h3>Clips de 1–2 minutos (FB/IG/YT clips)</h3>
-                        <ul class="bullets">
-                            <li><strong>Objetivo:</strong> comunidad + watch time.</li>
-                            <li><strong>Estructura:</strong> 0–5s gancho / 5–45s contexto / 45–90s ejecución / 90–120s resultado + CTA.</li>
-                            <li><strong>Reglas:</strong> una sola idea, subtítulos + insertos, ritmo sin silencios largos.</li>
-                            <li><strong>Mención orgánica:</strong> “En Cueva Roja lo hacemos así…” sin romper el ritmo.</li>
-                        </ul>
-                    </div>
-                </div>
 
-                <div class="mini">
-                    <h3>Paquete mínimo por episodio (entregables)</h3>
-                    <div class="table-wrap" role="region" aria-label="Entregables">
-                        <table>
-                            <thead>
-                                <tr>
-                                    <th>Formato</th>
-                                    <th>Cantidad</th>
-                                    <th>Uso</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td>Cápsulas 20s</td>
-                                    <td>10–15</td>
-                                    <td>TikTok / Reels / Shorts</td>
-                                </tr>
-                                <tr>
-                                    <td>Clips 1–2 min</td>
-                                    <td>5–8</td>
-                                    <td>FB/IG/YT clips</td>
-                                </tr>
-                                <tr>
-                                    <td>Highlights 6–12 min</td>
-                                    <td>2–4</td>
-                                    <td>YouTube</td>
-                                </tr>
-                                <tr>
-                                    <td>Master completo</td>
-                                    <td>1</td>
-                                    <td>Archivo / versión larga</td>
-                                </tr>
-                            </tbody>
-                        </table>
+                    <div class="grid2">
+                        <div class="mini">
+                            <h3>Cápsulas de 20 segundos</h3>
+                            <ul class="bullets">
+                                <li><strong>Objetivo:</strong> alcance + seguidores (TOFU).</li>
+                                <li><strong>Estructura:</strong> 0–2s gancho / 2–12s acción / 12–18s resultado / 18–20s CTA.</li>
+                                <li><strong>Reglas:</strong> 9:16, subtítulos quemados, cortes rápidos, primer frame con movimiento.</li>
+                                <li><strong>Mención:</strong> CTA corto al final: “Síguenos, somos Cueva Roja”.</li>
+                            </ul>
+                        </div>
+                        <div class="mini">
+                            <h3>Clips de 1–2 minutos</h3>
+                            <ul class="bullets">
+                                <li><strong>Objetivo:</strong> comunidad + watch time (MOFU).</li>
+                                <li><strong>Estructura:</strong> 0–5s gancho / 5–45s contexto / 45–90s ejecución / 90–120s resultado + CTA.</li>
+                                <li><strong>Reglas:</strong> una sola idea, subtítulos + insertos, ritmo sin silencios largos.</li>
+                                <li><strong>Mención orgánica:</strong> “En Cueva Roja lo hacemos así…” sin romper el ritmo.</li>
+                            </ul>
+                        </div>
                     </div>
-                </div>
+
+                    <div class="mini">
+                        <h3>Paquete mínimo por episodio</h3>
+                        <div class="table-wrap" role="region" aria-label="Entregables">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Formato</th>
+                                        <th>Cantidad</th>
+                                        <th>Uso</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Cápsulas 20s</td>
+                                        <td>10–15</td>
+                                        <td>TikTok / Reels / Shorts</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Clips 1–2 min</td>
+                                        <td>5–8</td>
+                                        <td>FB/IG/YT clips</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Highlights 6–12 min</td>
+                                        <td>2–4</td>
+                                        <td>YouTube</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Master completo</td>
+                                        <td>1</td>
+                                        <td>Archivo / versión larga</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="module__footer">
+                        <a href="#modulos">Volver a módulos</a>
+                    </div>
+                </details>
             </section>
 
             <section class="card" id="publicacion">
-                <h2>Plan de publicación (semanal)</h2>
-                <p>El martes genera el inventario; el resto de la semana se publica para sostener alcance y crecimiento.</p>
+                <details class="module">
+                    <summary>
+                        <span class="module__title">5) Plan de publicación (semanal)</span>
+                        <span class="module__meta">Martes produce inventario; el resto convierte</span>
+                    </summary>
 
-                <div class="table-wrap" role="region" aria-label="Calendario semanal">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Día</th>
-                                <th>Contenido</th>
-                                <th>Notas</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td>Martes</td>
-                                <td>Teaser 15–20s + stories</td>
-                                <td>“Hoy se arma” + encuesta rápida</td>
-                            </tr>
-                            <tr>
-                                <td>Miércoles</td>
-                                <td>3 cápsulas (20s)</td>
-                                <td>Iniciar semana fuerte</td>
-                            </tr>
-                            <tr>
-                                <td>Jueves</td>
-                                <td>2 cápsulas + 1 clip (1–2 min)</td>
-                                <td>Clip con historia / contexto</td>
-                            </tr>
-                            <tr>
-                                <td>Viernes</td>
-                                <td>3 cápsulas (20s)</td>
-                                <td>Parrilla pega fuerte</td>
-                            </tr>
-                            <tr>
-                                <td>Sábado/Domingo</td>
-                                <td>2–4 cápsulas + 1 clip (1–2 min)</td>
-                                <td>“Fin de semana” = demanda natural</td>
-                            </tr>
-                            <tr>
-                                <td>Lunes</td>
-                                <td>Teaser del martes + encuesta</td>
-                                <td>Preparar siguiente episodio</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </section>
+                    <p>El martes genera el inventario; el resto de la semana se publica para sostener alcance y crecimiento.</p>
 
-            <section class="card" id="calendarizacion">
-                <h2>Calendarización del proyecto (8 semanas)</h2>
-                <p>Calendarización sugerida para arrancar fuerte, estabilizar rutina y abrir espacio a patrocinadores y pauta.</p>
-
-                <div class="table-wrap" role="region" aria-label="Plan de 8 semanas">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Semana</th>
-                                <th>Enfoque</th>
-                                <th>Acciones</th>
-                                <th>Entregables</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td>1</td>
-                                <td>Arranque + estándar</td>
-                                <td>Checklist de audio/video/luz. Definir series (Tip del martes, Salsa de la semana). Definir plantillas de subtítulos.</td>
-                                <td>1 episodio + paquete mínimo. 1 portada base YouTube.</td>
-                            </tr>
-                            <tr>
-                                <td>2</td>
-                                <td>Optimización de ganchos</td>
-                                <td>Probar 10 ganchos distintos (primeros 2 segundos). Empezar “debate” Tabasco vs Monterrey.</td>
-                                <td>+20 cápsulas publicadas en 7 días (acumulado).</td>
-                            </tr>
-                            <tr>
-                                <td>3</td>
-                                <td>Colaboración local</td>
-                                <td>Invitado (carnicería/negocio local). Definir 1 cápsula dedicada al invitado.</td>
-                                <td>1 cápsula extra “colab” + mención cruzada.</td>
-                            </tr>
-                            <tr>
-                                <td>4</td>
-                                <td>Patrocinio (primer paquete)</td>
-                                <td>Integrar 2 menciones por episodio (temprana + cierre). Crear 2 cápsulas “patro” (sin parecer comercial).</td>
-                                <td>Kit de patrocinio: métricas + ejemplos + precios (borrador).</td>
-                            </tr>
-                            <tr>
-                                <td>5</td>
-                                <td>Pauta mínima</td>
-                                <td>Lanzar campañas pequeñas (FB/IG) para alcance local y seguidores. Retarget a video viewers.</td>
-                                <td>1 reporte simple de anuncios.</td>
-                            </tr>
-                            <tr>
-                                <td>6</td>
-                                <td>Series y constancia</td>
-                                <td>Repetir formatos ganadores. Subir 1 highlight en YouTube con mejor retención.</td>
-                                <td>1 highlight extra (si el material lo permite).</td>
-                            </tr>
-                            <tr>
-                                <td>7</td>
-                                <td>Mejora de producción</td>
-                                <td>Ajustes de luz/ángulos según comentarios. Agregar 1 segmento fijo de 60s (“Reto del compa”).</td>
-                                <td>Plantilla de miniaturas final.</td>
-                            </tr>
-                            <tr>
-                                <td>8</td>
-                                <td>Consolidación</td>
-                                <td>Comparar KPIs vs semana 1. Refinar CTAs. Definir siguiente trimestre.</td>
-                                <td>Documento de aprendizajes + plan siguiente.</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </section>
-
-            <section class="card" id="estrategias">
-                <h2>Estrategias por red (FB/IG/TK/YT)</h2>
-
-                <div class="grid2">
-                    <div class="mini">
-                        <h3>Facebook (FB)</h3>
-                        <ul class="bullets">
-                            <li>Priorizar Reels + clips 1–3 min (funciona muy bien local).</li>
-                            <li>Copy con pregunta: “¿Team Tabasco o Team Monterrey?”</li>
-                            <li>Fijar en página: mejor clip de la semana + link al episodio.</li>
-                        </ul>
-                    </div>
-                    <div class="mini">
-                        <h3>Instagram (IG)</h3>
-                        <ul class="bullets">
-                            <li>Reels (20–45s) + Stories el martes (behind the scenes).</li>
-                            <li>Carrousels opcionales: “3 tips de parrilla” (para guardar).</li>
-                            <li>Repetir marca: “Cueva Roja” en caption + CTA.</li>
-                        </ul>
-                    </div>
-                    <div class="mini">
-                        <h3>TikTok (TK)</h3>
-                        <ul class="bullets">
-                            <li>Ganchos agresivos (0–2s) y ritmo rápido.</li>
-                            <li>Responder comentarios con video (“comenta ‘PARRILLA’…”).</li>
-                            <li>Series: “Tip del martes”, “Salsa de la semana”, “Corte barato que sabe caro”.</li>
-                        </ul>
-                    </div>
-                    <div class="mini">
-                        <h3>YouTube (YT)</h3>
-                        <ul class="bullets">
-                            <li>Episodio largo + highlights 6–12 min (mejor para watch time).</li>
-                            <li>Miniaturas consistentes (3–5 palabras + comida + caras).</li>
-                            <li>Primer minuto con hook (no intro larga).</li>
-                        </ul>
-                    </div>
-                </div>
-            </section>
-
-            <section class="card" id="pauta">
-                <h2>Plan de anuncios y pauta</h2>
-                <p>La pauta se usa para amplificar lo que ya funciona orgánicamente. Empezamos pequeño y medimos costo por seguidor / reproducción.</p>
-
-                <div class="grid2">
-                    <div class="mini">
-                        <h3>Objetivos de pauta</h3>
-                        <ul class="bullets">
-                            <li>Alcance local (zona/ciudad) y awareness de marca.</li>
-                            <li>Seguidores (cuando haya clips con alta retención).</li>
-                            <li>Retarget: gente que vio 25%/50% de videos.</li>
-                        </ul>
-                    </div>
-                    <div class="mini">
-                        <h3>Tipos de anuncios</h3>
-                        <ul class="bullets">
-                            <li>“Mejor cápsula de la semana” (20–30s) como anuncio.</li>
-                            <li>Clip 1–2 min con historia (para retarget).</li>
-                            <li>Campaña de seguidores con 2–3 creativos rotando.</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div class="mini">
-                    <h3>Calendarización de anuncios (por semana)</h3>
-                    <div class="table-wrap" role="region" aria-label="Calendarización anuncios">
+                    <div class="table-wrap" role="region" aria-label="Calendario semanal">
                         <table>
                             <thead>
                                 <tr>
                                     <th>Día</th>
-                                    <th>Acción</th>
-                                    <th>Creativo</th>
+                                    <th>Contenido</th>
+                                    <th>Notas</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 <tr>
+                                    <td>Martes</td>
+                                    <td>Teaser 15–20s + stories</td>
+                                    <td>“Hoy se arma” + encuesta rápida</td>
+                                </tr>
+                                <tr>
                                     <td>Miércoles</td>
-                                    <td>Activar anuncio “ganador”</td>
-                                    <td>Mejor cápsula (20s)</td>
+                                    <td>3 cápsulas (20s)</td>
+                                    <td>Iniciar semana fuerte</td>
+                                </tr>
+                                <tr>
+                                    <td>Jueves</td>
+                                    <td>2 cápsulas + 1 clip (1–2 min)</td>
+                                    <td>Clip con historia / contexto</td>
                                 </tr>
                                 <tr>
                                     <td>Viernes</td>
-                                    <td>Rotar creativo</td>
-                                    <td>Otra cápsula (20s) con hook distinto</td>
+                                    <td>3 cápsulas (20s)</td>
+                                    <td>Parrilla pega fuerte</td>
                                 </tr>
                                 <tr>
-                                    <td>Domingo</td>
-                                    <td>Retarget</td>
-                                    <td>Clip 1–2 min (historia + resultado)</td>
+                                    <td>Sábado/Domingo</td>
+                                    <td>2–4 cápsulas + 1 clip (1–2 min)</td>
+                                    <td>“Fin de semana” = demanda natural</td>
+                                </tr>
+                                <tr>
+                                    <td>Lunes</td>
+                                    <td>Teaser del martes + encuesta</td>
+                                    <td>Preparar siguiente episodio</td>
                                 </tr>
                             </tbody>
                         </table>
                     </div>
-                </div>
 
-                <div class="note">
-                    <strong>Nota:</strong> cuando definan patrocinadores, aquí se agregan cápsulas “patro” y reglas de mención (texto obligatorio, @usuario, URL, etc.).
-                </div>
+                    <div class="module__footer">
+                        <a href="#modulos">Volver a módulos</a>
+                    </div>
+                </details>
+            </section>
+
+            <section class="card" id="calendarizacion">
+                <details class="module">
+                    <summary>
+                        <span class="module__title">6) Calendarización del proyecto (8 semanas)</span>
+                        <span class="module__meta">Arranque, estabilización, monetización, pauta</span>
+                    </summary>
+
+                    <p>Calendarización sugerida para arrancar fuerte, estabilizar rutina y abrir espacio a patrocinadores y pauta.</p>
+
+                    <div class="table-wrap" role="region" aria-label="Plan de 8 semanas">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Semana</th>
+                                    <th>Enfoque</th>
+                                    <th>Acciones</th>
+                                    <th>Entregables</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>1</td>
+                                    <td>Arranque + estándar</td>
+                                    <td>Checklist de audio/video/luz. Definir series (Tip del martes, Salsa de la semana). Definir plantillas de subtítulos.</td>
+                                    <td>1 episodio + paquete mínimo. 1 portada base YouTube.</td>
+                                </tr>
+                                <tr>
+                                    <td>2</td>
+                                    <td>Optimización de ganchos</td>
+                                    <td>Probar 10 ganchos distintos (primeros 2 segundos). Empezar “debate” Tabasco vs Monterrey.</td>
+                                    <td>+20 cápsulas publicadas en 7 días (acumulado).</td>
+                                </tr>
+                                <tr>
+                                    <td>3</td>
+                                    <td>Colaboración local</td>
+                                    <td>Invitado (carnicería/negocio local). Definir 1 cápsula dedicada al invitado.</td>
+                                    <td>1 cápsula extra “colab” + mención cruzada.</td>
+                                </tr>
+                                <tr>
+                                    <td>4</td>
+                                    <td>Patrocinio (primer paquete)</td>
+                                    <td>Integrar 2 menciones por episodio (temprana + cierre). Crear 2 cápsulas “patro” (sin parecer comercial).</td>
+                                    <td>Kit de patrocinio: métricas + ejemplos + precios (borrador).</td>
+                                </tr>
+                                <tr>
+                                    <td>5</td>
+                                    <td>Pauta mínima</td>
+                                    <td>Lanzar campañas pequeñas (FB/IG) para alcance local y seguidores. Retarget a video viewers.</td>
+                                    <td>1 reporte simple de anuncios.</td>
+                                </tr>
+                                <tr>
+                                    <td>6</td>
+                                    <td>Series y constancia</td>
+                                    <td>Repetir formatos ganadores. Subir 1 highlight en YouTube con mejor retención.</td>
+                                    <td>1 highlight extra (si el material lo permite).</td>
+                                </tr>
+                                <tr>
+                                    <td>7</td>
+                                    <td>Mejora de producción</td>
+                                    <td>Ajustes de luz/ángulos según comentarios. Agregar 1 segmento fijo de 60s (“Reto del compa”).</td>
+                                    <td>Plantilla de miniaturas final.</td>
+                                </tr>
+                                <tr>
+                                    <td>8</td>
+                                    <td>Consolidación</td>
+                                    <td>Comparar KPIs vs semana 1. Refinar CTAs. Definir siguiente trimestre.</td>
+                                    <td>Documento de aprendizajes + plan siguiente.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="module__footer">
+                        <a href="#modulos">Volver a módulos</a>
+                    </div>
+                </details>
+            </section>
+
+            <section class="card" id="estrategias">
+                <details class="module">
+                    <summary>
+                        <span class="module__title">7) Estrategias por red (FB/IG/TK/YT)</span>
+                        <span class="module__meta">Qué funciona en cada plataforma</span>
+                    </summary>
+
+                    <div class="grid2">
+                        <div class="mini">
+                            <h3>Facebook (FB)</h3>
+                            <ul class="bullets">
+                                <li>Priorizar Reels + clips 1–3 min (funciona muy bien local).</li>
+                                <li>Copy con pregunta: “¿Team Tabasco o Team Monterrey?”</li>
+                                <li>Fijar en página: mejor clip de la semana + link al episodio.</li>
+                            </ul>
+                        </div>
+                        <div class="mini">
+                            <h3>Instagram (IG)</h3>
+                            <ul class="bullets">
+                                <li>Reels (20–45s) + Stories el martes (behind the scenes).</li>
+                                <li>Carrousels opcionales: “3 tips de parrilla” (para guardar).</li>
+                                <li>Repetir marca: “Cueva Roja” en caption + CTA.</li>
+                            </ul>
+                        </div>
+                        <div class="mini">
+                            <h3>TikTok (TK)</h3>
+                            <ul class="bullets">
+                                <li>Ganchos agresivos (0–2s) y ritmo rápido.</li>
+                                <li>Responder comentarios con video (“comenta ‘PARRILLA’…”).</li>
+                                <li>Series: “Tip del martes”, “Salsa de la semana”, “Corte barato que sabe caro”.</li>
+                            </ul>
+                        </div>
+                        <div class="mini">
+                            <h3>YouTube (YT)</h3>
+                            <ul class="bullets">
+                                <li>Episodio largo + highlights 6–12 min (mejor para watch time).</li>
+                                <li>Miniaturas consistentes (3–5 palabras + comida + caras).</li>
+                                <li>Primer minuto con hook (no intro larga).</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="module__footer">
+                        <a href="#modulos">Volver a módulos</a>
+                    </div>
+                </details>
+            </section>
+
+            <section class="card" id="pauta">
+                <details class="module">
+                    <summary>
+                        <span class="module__title">8) Anuncios y pauta</span>
+                        <span class="module__meta">Amplificar ganadores + retarget</span>
+                    </summary>
+
+                    <p>La pauta se usa para amplificar lo que ya funciona orgánicamente. Empezamos pequeño y medimos costo por seguidor / reproducción útil.</p>
+
+                    <div class="grid2">
+                        <div class="mini">
+                            <h3>Objetivos de pauta</h3>
+                            <ul class="bullets">
+                                <li>Alcance local (zona/ciudad) y awareness de marca.</li>
+                                <li>Seguidores (cuando haya clips con alta retención).</li>
+                                <li>Retarget: gente que vio 25%/50% de videos.</li>
+                            </ul>
+                        </div>
+                        <div class="mini">
+                            <h3>Regla de oro</h3>
+                            <ul class="bullets">
+                                <li>Pautar solo piezas “ganadoras” orgánicas.</li>
+                                <li>Rotar 2–3 creativos para evitar fatiga.</li>
+                                <li>Separar campañas: alcance, seguidores, retarget.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="mini">
+                        <h3>Calendarización de anuncios (por semana)</h3>
+                        <div class="table-wrap" role="region" aria-label="Calendarización anuncios">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Día</th>
+                                        <th>Acción</th>
+                                        <th>Creativo</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Miércoles</td>
+                                        <td>Activar anuncio “ganador”</td>
+                                        <td>Mejor cápsula (20s)</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Viernes</td>
+                                        <td>Rotar creativo</td>
+                                        <td>Otra cápsula (20s) con hook distinto</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Domingo</td>
+                                        <td>Retarget</td>
+                                        <td>Clip 1–2 min (historia + resultado)</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="note">
+                        <strong>Nota:</strong> cuando definan patrocinadores, aquí se agregan cápsulas “patro” y reglas de mención (texto obligatorio, @usuario, URL, etc.).
+                    </div>
+
+                    <div class="module__footer">
+                        <a href="#modulos">Volver a módulos</a>
+                    </div>
+                </details>
+            </section>
+
+            <section class="card" id="monetizacion">
+                <details class="module">
+                    <summary>
+                        <span class="module__title">9) Monetización</span>
+                        <span class="module__meta">Patrocinios + afiliados + producto propio</span>
+                    </summary>
+
+                    <div class="grid2">
+                        <div class="mini">
+                            <h3>Patrocinios (corto plazo)</h3>
+                            <ul class="bullets">
+                                <li>Paquete 1: 2 menciones por episodio + 2 stories + 1 reel usando producto.</li>
+                                <li>Paquete 2: cápsula dedicada + clip 1–2 min + 2 menciones.</li>
+                                <li>Paquete 3: “episodio presentado por” + múltiples menciones + highlight con integración.</li>
+                            </ul>
+                        </div>
+                        <div class="mini">
+                            <h3>Afiliados (constante)</h3>
+                            <ul class="bullets">
+                                <li>Recomendaciones reales: cuchillos, carbón, termómetro, parrilla, salsas.</li>
+                                <li>Medición por clicks/ventas; útil incluso si el ticket es pequeño.</li>
+                            </ul>
+                        </div>
+                        <div class="mini">
+                            <h3>Producto propio (mediano plazo)</h3>
+                            <ul class="bullets">
+                                <li>Kit Cueva Roja (salsa/seasoning/mandil).</li>
+                                <li>Experiencias/eventos: “Parrillada con compas”.</li>
+                            </ul>
+                        </div>
+                        <div class="mini">
+                            <h3>Regla de integraciones</h3>
+                            <ul class="bullets">
+                                <li>Integrar durante acción (“mientras se sella la carne…”).</li>
+                                <li>Evitar lectura robótica; mantener tono de compas.</li>
+                                <li>Siempre cerrar con CTA (seguir / comentar / guardar).</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="module__footer">
+                        <a href="#modulos">Volver a módulos</a>
+                    </div>
+                </details>
             </section>
 
             <section class="card" id="kpis">
-                <h2>KPIs y seguimiento</h2>
-                <div class="grid2">
+                <details class="module">
+                    <summary>
+                        <span class="module__title">10) KPIs y seguimiento</span>
+                        <span class="module__meta">Tablero semanal + reglas para optimizar</span>
+                    </summary>
+
+                    <div class="grid2">
+                        <div class="mini">
+                            <h3>Métricas mínimas (semanal)</h3>
+                            <ul class="bullets">
+                                <li>Shorts: retención (porcentaje visto), comentarios por 1,000 vistas, seguidores por 10,000 vistas.</li>
+                                <li>Clips: promedio de reproducción (watch time), % de finalización, shares.</li>
+                                <li>YouTube: CTR de miniatura, retención primer minuto, minutos vistos.</li>
+                            </ul>
+                        </div>
+                        <div class="mini">
+                            <h3>Reglas de decisión</h3>
+                            <ul class="bullets">
+                                <li>Si un formato duplica comentarios: repetirlo la siguiente semana.</li>
+                                <li>Si baja retención: mejorar gancho y cortar silencios.</li>
+                                <li>Si sube seguidores: ese clip se convierte en anuncio.</li>
+                            </ul>
+                        </div>
+                    </div>
+
                     <div class="mini">
-                        <h3>Métricas mínimas (semanal)</h3>
+                        <h3>Revisión semanal (30 min)</h3>
                         <ul class="bullets">
-                            <li>Shorts: retención (porcentaje visto), comentarios por 1,000 vistas, seguidores por 10,000 vistas.</li>
-                            <li>Clips: promedio de reproducción (watch time), % de finalización, shares.</li>
-                            <li>YouTube: CTR de miniatura, retención primer minuto, minutos vistos.</li>
+                            <li>Top 5 cápsulas por retención y seguidores generados.</li>
+                            <li>Top 3 temas por comentarios.</li>
+                            <li>1 decisión semanal (duplicar, matar, pautar, convertir a cápsula patrocinable).</li>
                         </ul>
                     </div>
-                    <div class="mini">
-                        <h3>Reglas para decidir</h3>
-                        <ul class="bullets">
-                            <li>Si un formato duplica comentarios: repetirlo la siguiente semana.</li>
-                            <li>Si baja retención: mejorar gancho y cortar silencios.</li>
-                            <li>Si sube seguidores: ese clip se convierte en anuncio.</li>
-                        </ul>
+
+                    <div class="module__footer">
+                        <a href="#modulos">Volver a módulos</a>
                     </div>
-                </div>
+                </details>
             </section>
 
             <section class="card" id="checklists">
-                <h2>Checklists operativos</h2>
+                <details class="module">
+                    <summary>
+                        <span class="module__title">11) Checklists operativos</span>
+                        <span class="module__meta">Antes y después de transmisión</span>
+                    </summary>
 
-                <div class="grid2">
-                    <div class="mini">
-                        <h3>Antes de transmisión (10 min)</h3>
-                        <ul class="bullets">
-                            <li>Audio: prueba 10s + audífonos.</li>
-                            <li>Luz: rostros claros, fondo suave.</li>
-                            <li>Encuadre: caras + parrilla visible.</li>
-                            <li>Batería/espacio: listo.</li>
-                            <li>Menciones: patrocinador y CTA anotados (bullet points).</li>
-                        </ul>
+                    <div class="grid2">
+                        <div class="mini">
+                            <h3>Antes de transmisión (10 min)</h3>
+                            <ul class="bullets">
+                                <li>Audio: prueba 10s + audífonos.</li>
+                                <li>Luz: rostros claros, fondo suave.</li>
+                                <li>Encuadre: caras + parrilla visible.</li>
+                                <li>Batería/espacio: listo.</li>
+                                <li>Menciones: patrocinador y CTA anotados (bullet points).</li>
+                            </ul>
+                        </div>
+                        <div class="mini">
+                            <h3>Después de transmisión (30–60 min)</h3>
+                            <ul class="bullets">
+                                <li>Guardar master y respaldar.</li>
+                                <li>Marcar timestamps de 10–15 momentos.</li>
+                                <li>Elegir 1 cápsula “ganadora” para pauta.</li>
+                                <li>Programar publicaciones 3–5 días.</li>
+                            </ul>
+                        </div>
                     </div>
-                    <div class="mini">
-                        <h3>Después de transmisión (30–60 min)</h3>
-                        <ul class="bullets">
-                            <li>Guardar master y respaldar.</li>
-                            <li>Marcar timestamps de 10–15 momentos.</li>
-                            <li>Elegir 1 cápsula “ganadora” para pauta.</li>
-                            <li>Programar publicaciones 3–5 días.</li>
-                        </ul>
+
+                    <div class="module__footer">
+                        <a href="#modulos">Volver a módulos</a>
                     </div>
-                </div>
+                </details>
             </section>
 
-            <footer class="footer">
-                <p><strong>Cueva Roja</strong> — Propuesta interna de redes y publicación.</p>
+            <footer class="footer card">
+                <p><strong>Cueva Roja</strong> — Propuesta modular de redes y publicación.</p>
+                <div class="powered">
+                    <img src="tus.png" alt="Powered by The Unknown Shopper" loading="lazy">
+                    <span>Powered by The Unknown Shopper</span>
+                </div>
             </footer>
 
         </section>
