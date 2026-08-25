@@ -1,0 +1,219 @@
+/* Modern morphism (glass + soft depth). No emojis. */
+
+:root {
+  color-scheme: light;
+
+  --bg-0: #fbfbff;
+  --bg-1: #f6f6ff;
+  --bg-2: #eef1ff;
+
+  --text-0: rgba(10, 10, 18, 0.92);
+  --text-1: rgba(10, 10, 18, 0.76);
+  --text-2: rgba(10, 10, 18, 0.58);
+
+  --red-0: #ff2a4d;
+  --red-1: #c9153b;
+  --violet-0: #6d28d9;
+  --cyan-0: #0891b2;
+
+  --shadow-0: 0 10px 30px rgba(16, 24, 40, 0.12);
+  --shadow-1: 0 28px 90px rgba(16, 24, 40, 0.18);
+
+  --radius-lg: 22px;
+  --radius-md: 16px;
+  --radius-sm: 12px;
+
+  --border-glass: 1px solid rgba(10, 10, 18, 0.10);
+  --border-glass-strong: 1px solid rgba(10, 10, 18, 0.14);
+
+  --glass: rgba(255, 255, 255, 0.55);
+  --glass-strong: rgba(255, 255, 255, 0.70);
+
+  --blur: 18px;
+  --blur-strong: 26px;
+
+  --max-w: 980px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial,
+    "Apple Color Emoji", "Segoe UI Emoji";
+  color: var(--text-0);
+  line-height: 1.55;
+
+  background:
+    radial-gradient(900px 600px at 15% 10%, rgba(255, 42, 77, 0.16) 0%, transparent 62%),
+    radial-gradient(900px 700px at 85% 25%, rgba(109, 40, 217, 0.14) 0%, transparent 58%),
+    radial-gradient(900px 700px at 55% 90%, rgba(8, 145, 178, 0.10) 0%, transparent 62%),
+    linear-gradient(180deg, var(--bg-0), var(--bg-2));
+
+  padding: clamp(18px, 3vw, 36px);
+  overflow-x: hidden;
+}
+
+/* Subtle animated noise / sheen (kept very light) */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(1200px 700px at 40% 0%, rgba(255, 255, 255, 0.75), transparent 60%),
+    radial-gradient(900px 500px at 0% 70%, rgba(255, 255, 255, 0.65), transparent 55%);
+  mix-blend-mode: soft-light;
+  opacity: 0.55;
+}
+
+/* Layout: treat body as a centered page without needing extra HTML wrappers */
+body > * {
+  max-width: var(--max-w);
+  margin-inline: auto;
+}
+
+h1 {
+  font-size: clamp(28px, 3.2vw, 46px);
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  margin-top: 12px;
+  margin-bottom: 12px;
+
+  background: linear-gradient(90deg, rgba(10, 10, 18, 0.96), rgba(255, 42, 77, 0.92));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+p {
+  color: var(--text-1);
+  margin-bottom: 18px;
+}
+
+/* Main content container: glass card effect for the list */
+ul {
+  list-style: none;
+  padding: 18px;
+  margin-top: 16px;
+
+  border-radius: var(--radius-lg);
+  border: var(--border-glass);
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.75) 0%,
+    rgba(255, 255, 255, 0.55) 55%,
+    rgba(255, 255, 255, 0.68) 100%
+  );
+  backdrop-filter: blur(var(--blur));
+  -webkit-backdrop-filter: blur(var(--blur));
+  box-shadow: var(--shadow-1);
+}
+
+/* Nested UL: softer card-in-card */
+ul ul {
+  margin-top: 12px;
+  padding: 14px;
+  border-radius: var(--radius-md);
+  border: var(--border-glass);
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(var(--blur));
+  -webkit-backdrop-filter: blur(var(--blur));
+  box-shadow: var(--shadow-0);
+}
+
+li {
+  padding: 12px 12px;
+  border-radius: var(--radius-md);
+}
+
+/* “Section” feel for top-level list items */
+body > ul > li {
+  border: var(--border-glass);
+  background: rgba(255, 255, 255, 0.62);
+  backdrop-filter: blur(var(--blur));
+  -webkit-backdrop-filter: blur(var(--blur));
+  box-shadow: 0 18px 40px rgba(16, 24, 40, 0.12);
+  margin-bottom: 14px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Modern morphism highlight edge */
+body > ul > li::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(135deg, rgba(255, 42, 77, 0.10), transparent 55%),
+    linear-gradient(225deg, rgba(109, 40, 217, 0.08), transparent 55%);
+  opacity: 0.60;
+  pointer-events: none;
+}
+
+/* Keep text above the decorative layer */
+body > ul > li > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Hover micro-interactions (desktop) */
+@media (hover: hover) {
+  body > ul > li {
+    transition: transform 160ms ease, border-color 160ms ease, background 160ms ease;
+  }
+  body > ul > li:hover {
+    transform: translateY(-2px);
+    border: var(--border-glass-strong);
+    background: rgba(255, 255, 255, 0.72);
+  }
+}
+
+/* Typography inside list */
+li {
+  color: var(--text-0);
+}
+
+li > ul > li {
+  color: var(--text-1);
+}
+
+li > ul > li > ul > li {
+  color: var(--text-2);
+}
+
+/* Code-like emphasis for key numbers/time ranges if you wrap them later */
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  padding: 0.15em 0.45em;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.90);
+}
+
+/* Links */
+a {
+  color: rgba(34, 211, 238, 0.95);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
